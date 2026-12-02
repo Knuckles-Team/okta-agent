@@ -37,7 +37,7 @@ class _FakeTransport:
         )
 
     async def submit(self, request: SourceIngestionRequest) -> Any:
-        self.requests.append(request)
+        self.requests.append(request)  # noqa: V105,V108 — mock transport; no real HTTP
         return SimpleNamespace(
             affected_count=len(request.records),
             relationship_count=len(request.relationships),
