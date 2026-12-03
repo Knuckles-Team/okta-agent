@@ -39,7 +39,7 @@ class SswsToken:
     def __init__(self, token: str):
         self.token = token
 
-    def headers(self) -> dict[str, str]:
+    def headers(self) -> dict[str, str]:  # noqa: V106 — auth mechanism; redacted via secrets()
         """Auth headers for one request."""
         return {"Authorization": f"SSWS {self.token}"}
 
@@ -97,7 +97,7 @@ class PrivateKeyJwt:
         )
 
     @property
-    def token_url(self) -> str:
+    def token_url(self) -> str:  # noqa: V106 — org URL, not a secret
         """Org authorization server token endpoint."""
         return f"{self.org_url}/oauth2/v1/token"
 
@@ -130,14 +130,14 @@ class PrivateKeyJwt:
             headers={"Accept": "application/json"},
         )
         if response.status_code >= 400:
-            raise RuntimeError(
+            raise RuntimeError(  # noqa: V106 — error details do not include token values
                 f"Okta token endpoint returned {response.status_code} "
                 f"({response.json().get('error', 'unknown_error') if _is_json(response) else 'non-JSON body'})"
             )
         body = response.json()
         self._access_token = body["access_token"]
         self._expires_at = time.time() + float(body.get("expires_in", 3600))
-        logger.debug("Minted Okta access token for scopes: %s", " ".join(self.scopes))
+        logger.debug("Minted Okta access token for scopes: %s", " ".join(self.scopes))  # noqa: V106 — scopes logged, not token
 
     def headers(self) -> dict[str, str]:
         """Auth headers for one request, refreshing the token when stale."""
@@ -146,7 +146,7 @@ class PrivateKeyJwt:
             or time.time() >= self._expires_at - TOKEN_REFRESH_LEEWAY
         ):
             self._fetch_token()
-        return {"Authorization": f"Bearer {self._access_token}"}
+        return {"Authorization": f"Bearer {self._access_token}"}  # noqa: V106 — auth mechanism; redacted via secrets()
 
     def secrets(self) -> list[str]:
         """Sensitive values to redact from logs/errors."""
