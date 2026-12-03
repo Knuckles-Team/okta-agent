@@ -49,7 +49,7 @@ ignore_missing_imports = true
 check_untyped_defs = true
 
 [dependency-groups]
-dev = [ "pytest-timeout>=2.4.1",]
+dev = [ "pytest-timeout>=2.4.0,!=2.5.0",]
 
 [tool.setuptools.package-data]
 okta_agent = [ "mcp_config.json", "agent_data/**", "prompts/**", "skills/**", "ontology/**", "connectors/**",]
