@@ -6,7 +6,9 @@ from unittest.mock import patch
 import httpx
 import pytest
 from fastmcp import Client
+from mcp.shared.exceptions import MCPError
 from scion_sdk.connector import build_server
+from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 
 from tests.conftest import RequestRecorder, json_response
 
@@ -75,10 +77,14 @@ def test_unconfirmed_call_sends_no_request_and_confirmed_call_sends_one(
 
     async def _run():
         async with Client(mcp) as client:
-            refused = await client.call_tool(name, arguments)
-            assert refused.structured_content["cancelled"] is True
+            with pytest.raises(MCPError, match="approval_required"):
+                await client.call_tool(name, arguments)
             assert recorder.requests == []
-            await client.call_tool(name, {**arguments, "confirm": True})
+            await client.call_tool(
+                name,
+                {**arguments, "confirm": True},
+                meta={APPROVAL_META_KEY: "approval:1"},
+            )
 
     asyncio.run(_run())
     assert len(recorder.requests) == 1
