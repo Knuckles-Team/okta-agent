@@ -44,17 +44,22 @@ class TestGetClient:
         assert isinstance(credential, PrivateKeyJwt)
         assert credential.private_key_pem == FAKE_PEM
 
-    def test_fallback_is_anonymous(self):
+    def test_fallback_is_anonymous(self, monkeypatch):
+        # Fail-closed (CONN-OKTA-AGENT-CONNECTOR-IDENTITY-R002): the anonymous
+        # fallback only exists when the operator opts in for local development.
+        monkeypatch.setenv("OKTA_ALLOW_UNAUTHENTICATED", "true")
         assert isinstance(get_client().credential, NoCredential)
 
     def test_retry_and_backoff_knobs(self, monkeypatch):
+        monkeypatch.setenv("OKTA_ALLOW_UNAUTHENTICATED", "true")
         monkeypatch.setenv("OKTA_MAX_RETRIES", "5")
         monkeypatch.setenv("OKTA_BACKOFF_CAP_SECONDS", "12.5")
         client = get_client()
         assert client.max_retries == 5
         assert client.backoff_cap == 12.5
 
-    def test_defaults(self):
+    def test_defaults(self, monkeypatch):
+        monkeypatch.setenv("OKTA_ALLOW_UNAUTHENTICATED", "true")
         client = get_client()
         assert client.org_url == "https://localhost"
         assert client.max_retries == 2
