@@ -9,6 +9,7 @@ The `okta-mcp` server serves its packaged skills, prompts and ontology to any cl
 ## Delivery mapping
 
 Component: okta-agent connector
+Part: conn.security.okta-agent — okta-agent
 
 Code: ../../okta_agent/__init__.py
 

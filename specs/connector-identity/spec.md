@@ -9,6 +9,7 @@ The engine and arbora list a connector's tools and ingest under its fleet name. 
 ## Delivery mapping
 
 Component: okta-agent connector
+Part: conn.security.okta-agent — okta-agent
 
 Code: ../../okta_agent/__init__.py
 
