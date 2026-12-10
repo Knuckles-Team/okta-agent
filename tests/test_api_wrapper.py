@@ -169,7 +169,9 @@ class TestRedaction:
     def test_error_summary_redacts_credential(self, make_api):
         def handler(request):
             return json_response(
-                {"errorSummary": f"Invalid token provided: {TEST_TOKEN}"},  # noqa: V106 — test mock; token redaction verified below
+                {
+                    "errorSummary": f"Invalid token provided: {TEST_TOKEN}"
+                },  # test mock; token redaction verified below
                 status=401,
             )
 
@@ -180,7 +182,7 @@ class TestRedaction:
         assert excinfo.value.error_summary == "Okta request failed"
 
     def test_redact_secrets_scrubs_auth_schemes(self):
-        text = "header was 'Authorization: SSWS abc123def' and 'Bearer xyz.token-1'"  # noqa: V106 — test data for redaction test
+        text = "header was 'Authorization: SSWS abc123def' and 'Bearer xyz.token-1'"  # test data for redaction test
         out = redact_secrets(text)
         assert "abc123def" not in out
         assert "xyz.token-1" not in out

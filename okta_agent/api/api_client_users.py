@@ -206,7 +206,7 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "POST",
-                f"/api/v1/users/{user_id}/lifecycle/reset_password",  # noqa: V106 — API path, not a secret
+                f"/api/v1/users/{user_id}/lifecycle/reset_password",  # API path, not a secret
                 params={"sendEmail": _flag(send_email)},
             )
         )
