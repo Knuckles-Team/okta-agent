@@ -52,7 +52,9 @@ def make_pkjwt(private_pem, handler, **kwargs) -> PrivateKeyJwt:
 @pytest.mark.concept("OK-OS.identity.okta")
 class TestSswsToken:
     def test_header_injection(self):
-        assert SswsToken(TEST_TOKEN).headers() == {  # noqa: V106 — test assertion referencing test fixture
+        assert SswsToken(
+            TEST_TOKEN
+        ).headers() == {  # test assertion referencing test fixture
             "Authorization": f"SSWS {TEST_TOKEN}"
         }
 
@@ -70,7 +72,9 @@ class TestSswsToken:
             return json_response({"id": "00o1"})
 
         make_api(handler).get_org()
-        assert seen["auth"] == f"SSWS {TEST_TOKEN}"  # noqa: V106 — test assertion referencing test fixture
+        assert (
+            seen["auth"] == f"SSWS {TEST_TOKEN}"
+        )  # test assertion referencing test fixture
 
 
 @pytest.mark.concept("OK-OS.identity.okta")
@@ -96,7 +100,9 @@ class TestPrivateKeyJwt:
         headers = cred.headers()
 
         assert headers == {"Authorization": "Bearer at-1"}
-        assert captured["url"] == f"{ORG_URL}/oauth2/v1/token"  # noqa: V106 — test assertion; URL is fixture, not secret
+        assert (
+            captured["url"] == f"{ORG_URL}/oauth2/v1/token"
+        )  # test assertion; URL is fixture, not secret
         form = captured["form"]
         assert form["grant_type"] == ["client_credentials"]
         assert form["scope"] == ["okta.users.read"]
@@ -106,7 +112,7 @@ class TestPrivateKeyJwt:
             form["client_assertion"][0],
             public_pem,
             algorithms=["RS256"],
-            audience=f"{ORG_URL}/oauth2/v1/token",  # noqa: V106 — test assertion; URL is fixture, not secret
+            audience=f"{ORG_URL}/oauth2/v1/token",  # test assertion; URL is fixture, not secret
         )
         assert claims["iss"] == "0oaclient1"
         assert claims["sub"] == "0oaclient1"

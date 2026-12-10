@@ -11,7 +11,7 @@ from okta_agent.api_client import Api
 
 ORG_URL = "https://test.okta.example.com"
 #: Deliberately short fake token (sanitizer-safe), used across the suite.
-TEST_TOKEN = "00fake-tok"  # noqa: V106 — test fixture, not a real secret
+TEST_TOKEN = "00fake-tok"  # test fixture, not a real secret
 
 RATE_LIMIT_HEADERS = {
     "X-Rate-Limit-Limit": "600",
@@ -53,7 +53,7 @@ class RequestRecorder:
         self._responder = responder
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
-        self.requests.append(request)  # noqa: V105,V108 — mock transport; no real HTTP
+        self.requests.append(request)  # mock transport; no real HTTP
         return self._responder(request)
 
     @property
