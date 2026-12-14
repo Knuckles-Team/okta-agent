@@ -11,7 +11,7 @@ SOURCES = (
     source_meta(
         tool="okta_list_apps",
         source_id="okta-apps",
-        record_type="IdentityApp",
+        record_type="Application",
         id_field="id",
         edges=[
             {
@@ -83,7 +83,7 @@ FIELD_SETS = {
 }
 
 SCHEMA_MAPPINGS = {
-    "IdentityApp": {
+    "Application": {
         "field_sets": ["fields_1"],
         "ontology_class": "ApplicationComponent",
     },

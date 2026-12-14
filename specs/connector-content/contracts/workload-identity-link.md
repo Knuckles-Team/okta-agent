@@ -5,7 +5,7 @@ Consumer: okta-agent CONN-OKTA-AGENT-CONNECTOR-CONTENT-R005
 
 ## Wire shape
 
-A `IdentityApp` record carries one `hasLinkKey` relationship to the shared key node `linkkey:workload-identity-link:<key>` as the `anchor` of the `workload-identity-link` contract. The key is `app:<id lower-case>`, read from the record field `id` and minted by the contract's own normalizer, so every connector that names the contract reaches the same node. The key node is an entity of type `LinkKey` with the properties `contract` and `key`.
+A `Application` record carries one `hasLinkKey` relationship to the shared key node `linkkey:workload-identity-link:<key>` as the `anchor` of the `workload-identity-link` contract. The key is `app:<id lower-case>`, read from the record field `id` and minted by the contract's own normalizer, so every connector that names the contract reaches the same node. The key node is an entity of type `LinkKey` with the properties `contract` and `key`.
 
 ## Refusal codes
 
