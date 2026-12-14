@@ -6,7 +6,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 
 - [x] T001 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001 Default content.
 - [ ] T002 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R002 Destructive operations use the SDK's one declaration and guard.
-- [x] T003 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T003 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [ ] T004 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.1 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `AgentPools` group's 14 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_agentpools_is_served` (planned).
 - [ ] T005 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.2 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `ApiServiceIntegrations` group's 9 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_apiserviceintegrations_is_served` (planned).
 - [ ] T006 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.3 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `ApiToken` group's 5 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_apitoken_is_served` (planned).
@@ -125,3 +125,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T119 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.116 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `UserRisk` group's 2 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_userrisk_is_served` (planned).
 - [ ] T120 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.117 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `UserType` group's 6 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_usertype_is_served` (planned).
 - [ ] T121 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.118 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `WebAuthnPreregistration` group's 7 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_webauthnpreregistration_is_served` (planned).
+- [ ] T122 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R005 Anchor the workload-identity link on the application record.

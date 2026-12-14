@@ -11,8 +11,16 @@ SOURCES = (
     source_meta(
         tool="okta_list_apps",
         source_id="okta-apps",
-        record_type="Application",
+        record_type="IdentityApp",
         id_field="id",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "id",
+                "contract": "workload-identity-link",
+                "role": "anchor",
+            }
+        ],
         cursor_field="lastUpdated",
         preset={
             "doc_type": "Application",
@@ -75,7 +83,7 @@ FIELD_SETS = {
 }
 
 SCHEMA_MAPPINGS = {
-    "Application": {
+    "IdentityApp": {
         "field_sets": ["fields_1"],
         "ontology_class": "ApplicationComponent",
     },

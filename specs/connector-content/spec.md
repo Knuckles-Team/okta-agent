@@ -50,3 +50,28 @@ The fleet operator and the engine rely on this behaviour of `okta-agent`: `pypro
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
+
+## Cross-connector use cases
+
+The Okta application record anchors the shared application key of the workload-identity link, so it joins the workload records that name the same application id. Each competency question joins it with the classes of at least two other fleet connectors.
+
+### CQ-1 Which deployments and ingresses are protected by an Okta application, and which identity-provider client of another provider covers the same application?
+
+- Join keys: app:{client} from the Okta application id, lower-case (contract workload-identity-link); the container-manager-mcp Deployment and Ingress carry the same key in their application label, and the keycloak-agent Client carries it as its client id
+- OWL: IdentityApp hasLinkKey LinkKey; Deployment protectedByApp LinkKey; Client hasLinkKey LinkKey; the derived property protectedByApp joins every workload to every application that shares the key node
+- SHACL: every application record carries at most one hasLinkKey whose key starts with app:, and the key is lower-case
+- UQL: SELECT ?w ?a WHERE { ?w a :Deployment ; core:protectedByApp ?a . ?a a :IdentityApp }
+
+### CQ-2 Which stacks of portainer-agent run an application that Okta governs, and who is assigned to it?
+
+- Join keys: app:{client} from the Okta application id and from the portainer-agent stack environment label of the application id
+- OWL: IdentityApp hasLinkKey LinkKey; Stack protectedByApp LinkKey; the derived protectedByApp reaches the application, whose assignedToApp edges name the assigned users and groups
+- SHACL: a stack that names an application id with no application of the same key is reported as an unprotected workload
+- UQL: SELECT ?s ?a ?u WHERE { ?s a :Stack ; core:protectedByApp ?a . ?a a :IdentityApp . ?u assignedToApp ?a }
+
+### CQ-3 Which application registrations of microsoft-agent and applications of Okta carry the same client id for one workload?
+
+- Join keys: app:{client} from the Okta application id and from the microsoft-agent application (client) id
+- OWL: IdentityApp hasLinkKey LinkKey; Account protectedByApp LinkKey; the derived protectedByApp joins records that share the key node
+- SHACL: two records with the same key node name the same lower-case application id
+- UQL: SELECT ?a ?r WHERE { ?r a :Account ; core:protectedByApp ?a . ?a a :IdentityApp }
