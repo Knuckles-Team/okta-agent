@@ -75,3 +75,5 @@ The Okta application record anchors the shared application key of the workload-i
 - OWL: Application hasLinkKey LinkKey; Account protectedByApp LinkKey; the derived protectedByApp joins records that share the key node
 - SHACL: two records with the same key node name the same lower-case application id
 - UQL: SELECT ?a ?r WHERE { ?r a :Account ; core:protectedByApp ?a . ?a a :Application }
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008; it resolves against pipelines' main when its hosting PR merges).
