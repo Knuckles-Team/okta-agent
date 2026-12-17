@@ -797,3 +797,12 @@ ROLES = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "okta_ingest_all": "write",
+    "okta_ingest_apps": "write",
+    "okta_ingest_groups": "write",
+    "okta_ingest_users": "write",
+}
