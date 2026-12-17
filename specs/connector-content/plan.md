@@ -276,6 +276,10 @@ None. The constitution check passed.
 ## Production caller chain
 
 - `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001`: `okta-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `okta_agent:connector` (`okta_agent/__init__.py:101`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
+- `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `okta_agent/prompts/okta-access-manager.json` served by the SDK from the package.
+- `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `okta_agent/prompts/okta-identity-administrator.json` served by the SDK from the package.
+- `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `okta_agent/prompts/okta-operator.json` served by the SDK from the package.
+- `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `okta_agent/prompts/okta-security-auditor.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

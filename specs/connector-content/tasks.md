@@ -127,3 +127,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T121 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R004.118 Regenerate the client and the served surface from the pinned Okta Management API openapi description so the `WebAuthnPreregistration` group's 7 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_webauthnpreregistration_is_served` (planned).
 - [ ] T122 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R005 Anchor the workload-identity link on the application record.
 - [ ] T123 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R006 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T124 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R007 Access manager agent: give the right people the right access and nothing else.
+- [ ] T125 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008 Identity administrator agent: keep user accounts correct from joiner to leaver.
+- [ ] T126 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R009 Okta operator agent.
+- [ ] T127 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R010 Security auditor agent: report who has access and what happened, without changing anything.

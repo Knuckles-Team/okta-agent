@@ -35,10 +35,18 @@ The fleet operator and the engine rely on this behaviour of `okta-agent`: `pypro
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001`.
+- **FR-002**: Access manager agent: give the right people the right access and nothing else. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R007`.
+- **FR-003**: Identity administrator agent: keep user accounts correct from joiner to leaver. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008`.
+- **FR-004**: Okta operator agent. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R009`.
+- **FR-005**: Security auditor agent: report who has access and what happened, without changing anything. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R010`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `okta-access-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R007`.
+- **SC-003**: The prompt `okta-identity-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008`.
+- **SC-004**: The prompt `okta-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R009`.
+- **SC-005**: The prompt `okta-security-auditor` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R010`.
 
 ## Assumptions
 
@@ -50,6 +58,10 @@ The fleet operator and the engine rely on this behaviour of `okta-agent`: `pypro
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
+| FR-002 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
