@@ -43,3 +43,29 @@ Every success carries the latest rate-limit snapshot; paginated calls add
 ```json
 {"data": [...], "rate_limit": {"limit": 600, "remaining": 599, "reset": 1700000000}, "count": 5, "truncated": false, "next_cursor": null}
 ```
+
+A failed call returns the Okta error envelope instead of `data`, with the same
+rate-limit snapshot:
+
+```json
+{"error": {"status": 429, "error_code": "E0000047", "error_summary": "API call exceeded rate limit due to too many requests.", "error_id": "oae...", "error_causes": [], "rate_limit": {"limit": 600, "remaining": 0, "reset": 1700000000}}}
+```
+
+## Relation to keycloak-agent
+
+The verbs mirror `keycloak-agent` where the concepts overlap, so an agent that
+knows one identity-provider connector can drive the other. The mapping on the
+Okta side:
+
+| Concept | Okta tools |
+|---------|------------|
+| Users: list, get, create, update | `okta_list_users`, `okta_get_user`, `okta_create_user`, `okta_update_user` |
+| Password reset | `okta_reset_password` (and `okta_expire_password`) |
+| A user's groups | `okta_list_user_groups` |
+| OAuth and SAML clients | `okta_list_apps` and the other application tools (a Keycloak client is an Okta app) |
+| Authentication policies | `okta_list_policies`, with activate and deactivate |
+| Org information and events | `okta_get_org`, `okta_get_system_log` |
+
+Okta-only surface: user lifecycle states (suspend, unsuspend, unlock), group
+rules, application assignments, network zones, and Okta API scopes through
+private-key-JWT.
