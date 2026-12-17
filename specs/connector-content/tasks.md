@@ -131,3 +131,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T125 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R008 Identity administrator agent: keep user accounts correct from joiner to leaver.
 - [ ] T126 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R009 Okta operator agent.
 - [ ] T127 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R010 Security auditor agent: report who has access and what happened, without changing anything.
+- [ ] T128 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
