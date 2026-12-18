@@ -7,8 +7,8 @@ import httpx
 import pytest
 from fastmcp import Client
 from mcp.shared.exceptions import MCPError
+import scion_sdk.http.client  # noqa: F401  (loaded before httpx.Client is patched)
 from scion_sdk.connector import build_server
-from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 
 from tests.conftest import RequestRecorder, json_response
 
@@ -68,7 +68,7 @@ def test_declared_operations_are_destructive_tools_that_ask_first(monkeypatch):
 @pytest.mark.spec("CONN-OKTA-AGENT-CONNECTOR-CONTENT-R002")
 @pytest.mark.parametrize("name", sorted(DESTRUCTIVE_TOOLS))
 def test_unconfirmed_call_sends_no_request_and_confirmed_call_sends_one(
-    name, monkeypatch
+    name, approval_verifier, monkeypatch
 ):
     monkeypatch.delenv("SCION_ALLOW_DESTRUCTIVE", raising=False)
     recorder = RequestRecorder(lambda request: json_response({}))
@@ -80,10 +80,19 @@ def test_unconfirmed_call_sends_no_request_and_confirmed_call_sends_one(
             with pytest.raises(MCPError, match="approval_required"):
                 await client.call_tool(name, arguments)
             assert recorder.requests == []
+            reference = approval_verifier.issue(name, arguments)
+            with pytest.raises(MCPError, match="approval_unbound"):
+                await client.call_tool(
+                    name,
+                    {**arguments, "extra_probe": "other"},
+                    meta={"arbora/approval_ref": reference},
+                )
+            assert recorder.requests == []
+            reference = approval_verifier.issue(name, arguments)
             await client.call_tool(
                 name,
                 {**arguments, "confirm": True},
-                meta={APPROVAL_META_KEY: "approval:1"},
+                meta={"arbora/approval_ref": reference},
             )
 
     asyncio.run(_run())
