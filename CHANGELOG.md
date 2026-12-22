@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.6.0] - 2026-12-22
 
+The package index also has a 2.5.0. It was published on 2026-11-12 from the code of 2.4.0 under a wrong tag, and it is older than 2.4.1. Use 2.6.0.
+
 ### Breaking
 - All 17 tools that change Okta are served as destructive. Each call needs `confirm=true` and the approval reference of the host; without them it is refused and sends no request. `SCION_ALLOW_DESTRUCTIVE` alone is not enough.
 - `Api.update_group` and `okta_update_group` need `description`. A call that replaces a whole object is refused with `FIELDS_WOULD_BE_CLEARED` when it leaves out a field that the object holds.
