@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [2.6.0] - 2026-12-22
+
+### Breaking
+- All 17 tools that change Okta are served as destructive. Each call needs `confirm=true` and the approval reference of the host; without them it is refused and sends no request. `SCION_ALLOW_DESTRUCTIVE` alone is not enough.
+- `Api.update_group` and `okta_update_group` need `description`. A call that replaces a whole object is refused with `FIELDS_WOULD_BE_CLEARED` when it leaves out a field that the object holds.
+- Arguments of a request address are encoded. Pass an id or a name as it is in Okta, not percent-encoded.
+
+### Added
+- `attributes` on `okta_update_group` and `profile` on `okta_assign_group_to_app` name the fields that a replacing call would otherwise clear.
+- The application record keeps its real type and links to the identity of a workload.
+
+### Changed
+- Require scion-sdk 0.17.1.
+- The client builder refuses incomplete credentials at the start.
+
+### Fixed
+- A call reaches only the object that its operation names. An empty argument or a dot segment is refused before a request is sent.
+
 ## [2.4.1] - 2026-12-03
 
 ### Changed
@@ -43,7 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Central connector migration: requires `agent-connector-sdk>=0.5.4`; server bootstrap, version, containers, ontology artifacts, security scaffold and pre-commit config are provided centrally.
 
-## [Unreleased]
+## [0.1.0] - 2026-06-11
+
 ### Added
 - Golden-parity standardization (gitlab-api standard): full pre-commit hook
   set (mypy/vulture/bandit/codespell/hadolint/compose checks/repo validators),
@@ -60,8 +81,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `pyproject.toml` aligned to the golden shape (self-referencing `all` extra,
   vulture config); `.bumpversion.cfg` now syncs README, Dockerfile pin, and
   both server `__version__` strings.
-
-## [0.1.0] - 2026-06-11
 
 Initial release — enterprise CIAM/SSO connector for the agent fleet.
 
