@@ -31,21 +31,26 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | Tool | Purpose |
 |------|---------|
 | `okta_list_groups`, `okta_search_groups`, `okta_get_group` | Find and read groups |
-| `okta_create_group`, `okta_update_group` | Create or rename a group |
+| `okta_create_group`, `okta_update_group` | Create or rename a group (destructive) |
 | `okta_delete_group` | Delete a group (destructive) |
-| `okta_list_group_members`, `okta_add_group_member` | Read or extend membership |
+| `okta_list_group_members` | Read membership |
+| `okta_add_group_member` | Add a member (destructive) |
 | `okta_remove_group_member` | Remove a member (destructive) |
-| `okta_list_group_rules`, `okta_create_group_rule`, `okta_activate_group_rule` | Dynamic membership rules |
+| `okta_list_group_rules` | Read the dynamic membership rules |
+| `okta_create_group_rule`, `okta_activate_group_rule` | Create or turn on a rule (destructive) |
 | `okta_deactivate_group_rule` | Deactivate a rule (destructive) |
-| `okta_list_apps`, `okta_get_app`, `okta_create_app`, `okta_update_app`, `okta_activate_app` | Application integrations |
+| `okta_list_apps`, `okta_get_app` | Find and read applications |
+| `okta_create_app`, `okta_update_app`, `okta_activate_app` | Create, replace or activate an application (destructive) |
 | `okta_deactivate_app` | Deactivate an application (destructive) |
-| `okta_list_app_users`, `okta_assign_user_to_app` | User assignments |
+| `okta_list_app_users` | Read user assignments |
+| `okta_assign_user_to_app` | Assign a user (destructive) |
 | `okta_unassign_user_from_app` | Remove a user assignment (destructive) |
-| `okta_list_app_groups`, `okta_assign_group_to_app` | Group assignments |
+| `okta_list_app_groups` | Read group assignments |
+| `okta_assign_group_to_app` | Assign a group (destructive) |
 | `okta_unassign_group_from_app` | Remove a group assignment (destructive) |
 
-Destructive tools refuse to run unless called with `confirm=true` or
-the operator sets `SCION_ALLOW_DESTRUCTIVE=true`.
+Every tool that changes Okta is destructive. It refuses to run without `confirm=true`
+and the approval reference of the host.
 
 ### Key parameters
 - `group_id` / `app_id` — required for read, membership, and assignment tools.

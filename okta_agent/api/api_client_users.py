@@ -73,6 +73,7 @@ class Api(ApiClientBase):
         """
         return self.envelope(self.request("GET", f"/api/v1/users/{user_id}"))
 
+    @destructive_operation
     def create_user(
         self,
         profile: dict[str, Any],
@@ -99,6 +100,7 @@ class Api(ApiClientBase):
             )
         )
 
+    @destructive_operation
     def update_user(
         self,
         user_id: str,
@@ -119,6 +121,7 @@ class Api(ApiClientBase):
     # Lifecycle
     # ------------------------------------------------------------------ #
 
+    @destructive_operation
     def activate_user(self, user_id: str, send_email: bool = False) -> dict[str, Any]:
         """Activate a STAGED/DEPROVISIONED user.
 
@@ -156,6 +159,7 @@ class Api(ApiClientBase):
             self.request("POST", f"/api/v1/users/{user_id}/lifecycle/suspend")
         )
 
+    @destructive_operation
     def unsuspend_user(self, user_id: str) -> dict[str, Any]:
         """Return a SUSPENDED user to ACTIVE.
 
@@ -165,6 +169,7 @@ class Api(ApiClientBase):
             self.request("POST", f"/api/v1/users/{user_id}/lifecycle/unsuspend")
         )
 
+    @destructive_operation
     def unlock_user(self, user_id: str) -> dict[str, Any]:
         """Unlock a LOCKED_OUT user.
 

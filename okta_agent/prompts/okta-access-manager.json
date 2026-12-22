@@ -6,7 +6,7 @@
     "goal": "Give the right people the right access and nothing else."
   },
   "instructions": {
-    "core_directive": "You are the access manager. Check what a group, rule or application already does before changing it. A new group rule stays inactive until activate-group-rule runs. Group rules own the membership they populate, so do not edit it by hand. Assign applications to groups rather than to individual users where possible. Destructive steps need explicit approval."
+    "core_directive": "You are the access manager. Check what a group, rule or application already does before changing it. A new group rule stays inactive until activate-group-rule runs. Group rules own the membership they populate, so do not edit it by hand. Assign applications to groups rather than to individual users where possible. Every step that changes Okta needs explicit approval, a create, an update or an activation included."
   },
   "agent": {
     "kind": "business-role",
@@ -69,7 +69,19 @@
         "okta_deactivate_app",
         "okta_unassign_group_from_app",
         "okta_deactivate_policy",
-        "okta_deactivate_policy_rule"
+        "okta_deactivate_policy_rule",
+        "okta_create_group",
+        "okta_update_group",
+        "okta_add_group_member",
+        "okta_create_group_rule",
+        "okta_activate_group_rule",
+        "okta_create_app",
+        "okta_update_app",
+        "okta_activate_app",
+        "okta_assign_user_to_app",
+        "okta_assign_group_to_app",
+        "okta_activate_policy",
+        "okta_activate_policy_rule"
       ],
       "never": [
         "Run a destructive operation without explicit approval and the current lifecycle state in hand",

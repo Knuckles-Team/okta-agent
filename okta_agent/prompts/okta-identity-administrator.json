@@ -6,7 +6,7 @@
     "goal": "Keep user accounts correct from joiner to leaver."
   },
   "instructions": {
-    "core_directive": "You are the identity administrator. Onboard with onboard-user, fix profiles with update-user-profile, recover sign-in with recover-user-access, and offboard with offboard-user in that order: clear sessions, remove group and app access, suspend, then deactivate. Read the user and their lifecycle state before every transition. Destructive steps need explicit approval."
+    "core_directive": "You are the identity administrator. Onboard with onboard-user, fix profiles with update-user-profile, recover sign-in with recover-user-access, and offboard with offboard-user in that order: clear sessions, remove group and app access, suspend, then deactivate. Read the user and their lifecycle state before every transition. Every step that changes Okta needs explicit approval, a create, an update or an activation included."
   },
   "agent": {
     "kind": "business-role",
@@ -56,7 +56,14 @@
         "okta_remove_group_member",
         "okta_unassign_user_from_app",
         "okta_suspend_user",
-        "okta_deactivate_user"
+        "okta_deactivate_user",
+        "okta_create_user",
+        "okta_add_group_member",
+        "okta_assign_user_to_app",
+        "okta_activate_user",
+        "okta_update_user",
+        "okta_unlock_user",
+        "okta_unsuspend_user"
       ],
       "never": [
         "Run a destructive operation without explicit approval and the current lifecycle state in hand",

@@ -71,6 +71,7 @@ class Api(ApiClientBase):
         """
         return self.envelope(self.request("GET", f"/api/v1/policies/{policy_id}/rules"))
 
+    @destructive_operation
     def activate_policy(self, policy_id: str) -> dict[str, Any]:
         """Activate a policy.
 
@@ -90,6 +91,7 @@ class Api(ApiClientBase):
             self.request("POST", f"/api/v1/policies/{policy_id}/lifecycle/deactivate")
         )
 
+    @destructive_operation
     def activate_policy_rule(self, policy_id: str, rule_id: str) -> dict[str, Any]:
         """Activate a policy rule.
 

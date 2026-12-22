@@ -14,8 +14,7 @@ environment. Two auth modes (in precedence order):
 Other knobs: ``OKTA_ORG_URL`` (e.g. ``https://acme.okta.com``),
 ``OKTA_TLS_PROFILE`` / ``OKTA_TLS_PROFILE_REF``, ``OKTA_MAX_RETRIES`` and
 ``OKTA_BACKOFF_CAP_SECONDS``
-(429 backoff). Destructive operations use the SDK's single declaration and guard
-(``SCION_ALLOW_DESTRUCTIVE`` for unattended use).
+(429 backoff). Destructive operations use the SDK's single declaration and guard.
 
 Fail-closed credentials: when no credential is configured, ``get_client``
 refuses with ``OKTA_CREDENTIAL_REQUIRED`` (a

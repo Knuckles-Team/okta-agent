@@ -32,6 +32,15 @@ _NO_ENGINE = Refusal(
     "NO_ENGINE", "no knowledge-graph engine is reachable, so ingested is null"
 )
 
+#: The tools whose effect the client declaration does not state. The ingest tools
+#: read Okta and change only the graph.
+EFFECTS = {
+    "okta_ingest_all": "write",
+    "okta_ingest_apps": "write",
+    "okta_ingest_groups": "write",
+    "okta_ingest_users": "write",
+}
+
 CONTRACTS = (
     ToolUseContract(
         "find-users",
@@ -70,25 +79,43 @@ CONTRACTS = (
                 "okta_create_user",
                 params=("profile", "credentials", "group_ids", "activate"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_add_group_member",
                 params=("group_id", "user_id"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_assign_user_to_app",
                 params=("app_id", "user_id", "profile"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_activate_user",
                 params=("user_id", "send_email"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_list_user_groups",
@@ -112,7 +139,12 @@ CONTRACTS = (
                 "okta_update_user",
                 params=("user_id", "profile", "credentials"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
         ),
         "Read a user and apply a partial profile update.",
@@ -136,13 +168,23 @@ CONTRACTS = (
                 "okta_unlock_user",
                 params=("user_id",),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_unsuspend_user",
                 params=("user_id",),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_expire_password",
@@ -248,13 +290,22 @@ CONTRACTS = (
                 "okta_create_group",
                 params=("name", "description"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_update_group",
                 params=("group_id", "name", "description"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_list_group_members",
@@ -266,7 +317,11 @@ CONTRACTS = (
                 "okta_add_group_member",
                 params=("group_id", "user_id"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_remove_group_member",
@@ -296,13 +351,22 @@ CONTRACTS = (
                 "okta_create_group_rule",
                 params=("name", "expression", "assign_group_ids"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_activate_group_rule",
                 params=("rule_id",),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_deactivate_group_rule",
@@ -332,19 +396,33 @@ CONTRACTS = (
                 "okta_create_app",
                 params=("template", "label", "settings", "activate"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_update_app",
                 params=("app_id", "app"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_activate_app",
                 params=("app_id",),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_deactivate_app",
@@ -362,7 +440,12 @@ CONTRACTS = (
                 "okta_assign_user_to_app",
                 params=("app_id", "user_id", "profile"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_unassign_user_from_app",
@@ -380,7 +463,12 @@ CONTRACTS = (
                 "okta_assign_group_to_app",
                 params=("app_id", "group_id", "priority"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _INVALID_ARGUMENT, _NOT_FOUND),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _INVALID_ARGUMENT,
+                    _NOT_FOUND,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_unassign_group_from_app",
@@ -416,7 +504,12 @@ CONTRACTS = (
                 "okta_activate_policy",
                 params=("policy_id",),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_deactivate_policy",
@@ -428,7 +521,12 @@ CONTRACTS = (
                 "okta_activate_policy_rule",
                 params=("policy_id", "rule_id"),
                 result=("data", "rate_limit"),
-                refusals=(_ACCESS_DENIED, _NOT_FOUND, _INVALID_STATE),
+                refusals=(
+                    _ACCESS_DENIED,
+                    _NOT_FOUND,
+                    _INVALID_STATE,
+                    _DESTRUCTIVE_BLOCKED,
+                ),
             ),
             ToolStep(
                 "okta_deactivate_policy_rule",

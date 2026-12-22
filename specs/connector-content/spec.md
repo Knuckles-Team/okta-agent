@@ -51,6 +51,10 @@ The fleet operator and the engine rely on this behaviour of `okta-agent`: `pypro
 |---|---|---|---|---|
 | FR-001 | `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 
+## Overlap check
+
+Considered: `keycloak-agent` and `microsoft-agent`. Both manage identities of another provider, with its own API, credentials and identifiers. Neither serves Okta, so this connector does.
+
 ## Cross-connector use cases
 
 The Okta application record anchors the shared application key of the workload-identity link, so it joins the workload records that name the same application id. Each competency question joins it with the classes of at least two other fleet connectors.
