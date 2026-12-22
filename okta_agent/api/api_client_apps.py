@@ -16,6 +16,7 @@ from scion_sdk.mcp.destructive import destructive_operation
 from okta_agent.api.api_client_base import (
     ApiClientBase,
     OktaApiError,
+    api_path,
     drop_none,
     refuse_dropped_fields,
 )
@@ -136,7 +137,7 @@ class Api(ApiClientBase):
 
         GET /api/v1/apps/{appId}
         """
-        return self.envelope(self.request("GET", f"/api/v1/apps/{app_id}"))
+        return self.envelope(self.request("GET", api_path("/api/v1/apps/{}", app_id)))
 
     @destructive_operation
     def create_app(
@@ -171,10 +172,10 @@ class Api(ApiClientBase):
         send it back. The current app is read first; a call that leaves out a
         field it holds is refused with ``FIELDS_WOULD_BE_CLEARED``.
         """
-        current = self.request("GET", f"/api/v1/apps/{app_id}")
+        current = self.request("GET", api_path("/api/v1/apps/{}", app_id))
         refuse_dropped_fields(current, app)
         return self.envelope(
-            self.request("PUT", f"/api/v1/apps/{app_id}", json_body=app)
+            self.request("PUT", api_path("/api/v1/apps/{}", app_id), json_body=app)
         )
 
     @destructive_operation
@@ -184,7 +185,7 @@ class Api(ApiClientBase):
         POST /api/v1/apps/{appId}/lifecycle/activate
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/apps/{app_id}/lifecycle/activate")
+            self.request("POST", api_path("/api/v1/apps/{}/lifecycle/activate", app_id))
         )
 
     @destructive_operation
@@ -194,7 +195,9 @@ class Api(ApiClientBase):
         POST /api/v1/apps/{appId}/lifecycle/deactivate
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/apps/{app_id}/lifecycle/deactivate")
+            self.request(
+                "POST", api_path("/api/v1/apps/{}/lifecycle/deactivate", app_id)
+            )
         )
 
     # ------------------------------------------------------------------ #
@@ -206,7 +209,9 @@ class Api(ApiClientBase):
 
         GET /api/v1/apps/{appId}/users
         """
-        return self.paginate(f"/api/v1/apps/{app_id}/users", max_items=max_items)
+        return self.paginate(
+            api_path("/api/v1/apps/{}/users", app_id), max_items=max_items
+        )
 
     @destructive_operation
     def assign_user_to_app(
@@ -220,7 +225,9 @@ class Api(ApiClientBase):
         if profile:
             body["profile"] = profile
         return self.envelope(
-            self.request("POST", f"/api/v1/apps/{app_id}/users", json_body=body)
+            self.request(
+                "POST", api_path("/api/v1/apps/{}/users", app_id), json_body=body
+            )
         )
 
     @destructive_operation
@@ -230,7 +237,9 @@ class Api(ApiClientBase):
         DELETE /api/v1/apps/{appId}/users/{userId}
         """
         return self.envelope(
-            self.request("DELETE", f"/api/v1/apps/{app_id}/users/{user_id}")
+            self.request(
+                "DELETE", api_path("/api/v1/apps/{}/users/{}", app_id, user_id)
+            )
         )
 
     # ------------------------------------------------------------------ #
@@ -242,7 +251,9 @@ class Api(ApiClientBase):
 
         GET /api/v1/apps/{appId}/groups
         """
-        return self.paginate(f"/api/v1/apps/{app_id}/groups", max_items=max_items)
+        return self.paginate(
+            api_path("/api/v1/apps/{}/groups", app_id), max_items=max_items
+        )
 
     @destructive_operation
     def assign_group_to_app(
@@ -260,7 +271,9 @@ class Api(ApiClientBase):
         """
         body = drop_none({"priority": priority, "profile": profile})
         try:
-            current = self.request("GET", f"/api/v1/apps/{app_id}/groups/{group_id}")
+            current = self.request(
+                "GET", api_path("/api/v1/apps/{}/groups/{}", app_id, group_id)
+            )
         except OktaApiError as error:
             if error.status != 404:
                 raise
@@ -268,7 +281,9 @@ class Api(ApiClientBase):
             refuse_dropped_fields(current, body)
         return self.envelope(
             self.request(
-                "PUT", f"/api/v1/apps/{app_id}/groups/{group_id}", json_body=body
+                "PUT",
+                api_path("/api/v1/apps/{}/groups/{}", app_id, group_id),
+                json_body=body,
             )
         )
 
@@ -279,5 +294,7 @@ class Api(ApiClientBase):
         DELETE /api/v1/apps/{appId}/groups/{groupId}
         """
         return self.envelope(
-            self.request("DELETE", f"/api/v1/apps/{app_id}/groups/{group_id}")
+            self.request(
+                "DELETE", api_path("/api/v1/apps/{}/groups/{}", app_id, group_id)
+            )
         )

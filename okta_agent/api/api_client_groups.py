@@ -17,6 +17,7 @@ from scion_sdk.mcp.destructive import destructive_operation
 
 from okta_agent.api.api_client_base import (
     ApiClientBase,
+    api_path,
     drop_none,
     refuse_dropped_fields,
 )
@@ -70,7 +71,9 @@ class Api(ApiClientBase):
 
         GET /api/v1/groups/{groupId}
         """
-        return self.envelope(self.request("GET", f"/api/v1/groups/{group_id}"))
+        return self.envelope(
+            self.request("GET", api_path("/api/v1/groups/{}", group_id))
+        )
 
     @destructive_operation
     def create_group(self, name: str, description: str | None = None) -> dict[str, Any]:
@@ -105,11 +108,13 @@ class Api(ApiClientBase):
                 "an empty text clears it",
             )
         profile = {**(attributes or {}), "name": name, "description": description}
-        current = self.request("GET", f"/api/v1/groups/{group_id}")
+        current = self.request("GET", api_path("/api/v1/groups/{}", group_id))
         refuse_dropped_fields(current.get("profile") or {}, profile)
         return self.envelope(
             self.request(
-                "PUT", f"/api/v1/groups/{group_id}", json_body={"profile": profile}
+                "PUT",
+                api_path("/api/v1/groups/{}", group_id),
+                json_body={"profile": profile},
             )
         )
 
@@ -119,7 +124,9 @@ class Api(ApiClientBase):
 
         DELETE /api/v1/groups/{groupId}
         """
-        return self.envelope(self.request("DELETE", f"/api/v1/groups/{group_id}"))
+        return self.envelope(
+            self.request("DELETE", api_path("/api/v1/groups/{}", group_id))
+        )
 
     # ------------------------------------------------------------------ #
     # Membership
@@ -132,7 +139,9 @@ class Api(ApiClientBase):
 
         GET /api/v1/groups/{groupId}/users
         """
-        return self.paginate(f"/api/v1/groups/{group_id}/users", max_items=max_items)
+        return self.paginate(
+            api_path("/api/v1/groups/{}/users", group_id), max_items=max_items
+        )
 
     @destructive_operation
     def add_group_member(self, group_id: str, user_id: str) -> dict[str, Any]:
@@ -141,7 +150,9 @@ class Api(ApiClientBase):
         PUT /api/v1/groups/{groupId}/users/{userId}
         """
         return self.envelope(
-            self.request("PUT", f"/api/v1/groups/{group_id}/users/{user_id}")
+            self.request(
+                "PUT", api_path("/api/v1/groups/{}/users/{}", group_id, user_id)
+            )
         )
 
     @destructive_operation
@@ -151,7 +162,9 @@ class Api(ApiClientBase):
         DELETE /api/v1/groups/{groupId}/users/{userId}
         """
         return self.envelope(
-            self.request("DELETE", f"/api/v1/groups/{group_id}/users/{user_id}")
+            self.request(
+                "DELETE", api_path("/api/v1/groups/{}/users/{}", group_id, user_id)
+            )
         )
 
     # ------------------------------------------------------------------ #
@@ -200,7 +213,9 @@ class Api(ApiClientBase):
         POST /api/v1/groups/rules/{ruleId}/lifecycle/activate
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/groups/rules/{rule_id}/lifecycle/activate")
+            self.request(
+                "POST", api_path("/api/v1/groups/rules/{}/lifecycle/activate", rule_id)
+            )
         )
 
     @destructive_operation
@@ -210,5 +225,8 @@ class Api(ApiClientBase):
         POST /api/v1/groups/rules/{ruleId}/lifecycle/deactivate
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/groups/rules/{rule_id}/lifecycle/deactivate")
+            self.request(
+                "POST",
+                api_path("/api/v1/groups/rules/{}/lifecycle/deactivate", rule_id),
+            )
         )

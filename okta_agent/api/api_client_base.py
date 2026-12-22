@@ -23,7 +23,7 @@ import logging
 import re
 import time
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import httpx
 from scion_sdk.exceptions import RefusalError
@@ -295,6 +295,29 @@ def _after_cursor(url: str | None) -> str | None:
         return None
     values = parse_qs(urlparse(url).query).get("after")
     return values[0] if values else None
+
+
+def _segment(value: str) -> str:
+    """``value`` as one path segment; refused when it could be read as several."""
+    plain = str(value)
+    decoded = unquote(plain)
+    while decoded != plain:
+        plain, decoded = decoded, unquote(decoded)
+    if plain.strip() in {"", ".", ".."} or "/" in plain or "\\" in plain:
+        raise RefusalError(
+            "INVALID_ARGUMENT",
+            "an id in the request path is empty, is a dot segment or holds a slash",
+        )
+    return quote(str(value), safe="")
+
+
+def api_path(template: str, *ids: str) -> str:
+    """The path of one Okta call: every ``{}`` takes one id as one segment.
+
+    Every address with an id is built here, so an id can never lead a call to
+    another object than the one its operation names.
+    """
+    return template.format(*(_segment(value) for value in ids))
 
 
 def drop_none(params: dict[str, Any]) -> dict[str, Any]:
