@@ -36,11 +36,13 @@ class TestGroupsClient:
 
     def test_update_group_put(self, recorded_api):
         api, recorder = recorded_api
-        api.update_group("g1", "Engineering")
+        api.update_group("g1", "Engineering", "")
         request = recorder.last
         assert request.method == "PUT"
         assert request.url.path == "/api/v1/groups/g1"
-        assert body_of(request) == {"profile": {"name": "Engineering"}}
+        assert body_of(request) == {
+            "profile": {"name": "Engineering", "description": ""}
+        }
 
     def test_delete_group(self, recorded_api):
         api, recorder = recorded_api

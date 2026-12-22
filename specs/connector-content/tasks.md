@@ -128,3 +128,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T122 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R005 Anchor the workload-identity link on the application record.
 - [ ] T123 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R006 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T130 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R013 Declare the effect of every tool and bind the reviewed list.
+- [x] T131 [US1] CONN-OKTA-AGENT-CONNECTOR-CONTENT-R014 Refuse a replacing call that leaves out a field the object holds.

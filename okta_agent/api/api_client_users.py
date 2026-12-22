@@ -81,7 +81,10 @@ class Api(ApiClientBase):
         group_ids: list[str] | None = None,
         activate: bool = True,
     ) -> dict[str, Any]:
-        """Create a user, optionally activated immediately.
+        """Create a user and activate the account at once, unless ``activate`` is false.
+
+        Okta then emails the user an activation link. When ``credentials`` hold a
+        password, the user can sign in with it right away.
 
         POST /api/v1/users?activate={true|false} — ``profile`` must include
         at least ``firstName``, ``lastName``, ``email`` and ``login``.

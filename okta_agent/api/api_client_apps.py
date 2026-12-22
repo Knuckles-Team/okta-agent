@@ -13,7 +13,12 @@ from typing import Any
 
 from scion_sdk.mcp.destructive import destructive_operation
 
-from okta_agent.api.api_client_base import ApiClientBase, drop_none
+from okta_agent.api.api_client_base import (
+    ApiClientBase,
+    OktaApiError,
+    drop_none,
+    refuse_dropped_fields,
+)
 
 APPS_PAGE_LIMIT = 200
 APP_TEMPLATES = ("oidc", "saml", "bookmark")
@@ -141,7 +146,9 @@ class Api(ApiClientBase):
         settings: dict[str, Any] | None = None,
         activate: bool = True,
     ) -> dict[str, Any]:
-        """Create an app from a basic template (``oidc``/``saml``/``bookmark``).
+        """Create an app, active at once unless ``activate`` is false.
+
+        The body comes from a basic template: ``oidc``, ``saml`` or ``bookmark``.
 
         POST /api/v1/apps?activate= — body built by
         :func:`build_app_template`.
@@ -158,11 +165,14 @@ class Api(ApiClientBase):
 
     @destructive_operation
     def update_app(self, app_id: str, app: dict[str, Any]) -> dict[str, Any]:
-        """Replace an application (PUT semantics — pass the full app object).
+        """Replace a whole application: pass the full object, not only the change.
 
-        PUT /api/v1/apps/{appId} — Okta replaces the whole representation, so
-        read with ``get`` first and send the modified object back.
+        PUT /api/v1/apps/{appId} — read the app with ``get_app``, change it and
+        send it back. The current app is read first; a call that leaves out a
+        field it holds is refused with ``FIELDS_WOULD_BE_CLEARED``.
         """
+        current = self.request("GET", f"/api/v1/apps/{app_id}")
+        refuse_dropped_fields(current, app)
         return self.envelope(
             self.request("PUT", f"/api/v1/apps/{app_id}", json_body=app)
         )
@@ -236,13 +246,26 @@ class Api(ApiClientBase):
 
     @destructive_operation
     def assign_group_to_app(
-        self, app_id: str, group_id: str, priority: int | None = None
+        self,
+        app_id: str,
+        group_id: str,
+        priority: int | None = None,
+        profile: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Assign a group to an app.
+        """Assign a group to an app; a repeated call replaces the assignment.
 
-        PUT /api/v1/apps/{appId}/groups/{groupId}
+        PUT /api/v1/apps/{appId}/groups/{groupId} — an existing assignment is
+        read first. A call that leaves out its ``priority`` or a field of its
+        ``profile`` is refused with ``FIELDS_WOULD_BE_CLEARED``.
         """
-        body = {"priority": priority} if priority is not None else {}
+        body = drop_none({"priority": priority, "profile": profile})
+        try:
+            current = self.request("GET", f"/api/v1/apps/{app_id}/groups/{group_id}")
+        except OktaApiError as error:
+            if error.status != 404:
+                raise
+        else:
+            refuse_dropped_fields(current, body)
         return self.envelope(
             self.request(
                 "PUT", f"/api/v1/apps/{app_id}/groups/{group_id}", json_body=body

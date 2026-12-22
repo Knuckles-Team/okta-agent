@@ -101,7 +101,7 @@ CHANGES = {
     "okta_unlock_user": {"user_id": "u1"},
     "okta_unsuspend_user": {"user_id": "u1"},
     "okta_update_app": {"app_id": "a1", "app": {"label": "L"}},
-    "okta_update_group": {"group_id": "g1", "name": "n"},
+    "okta_update_group": {"group_id": "g1", "name": "n", "description": ""},
     "okta_update_user": {"user_id": "u1", "profile": {"title": "t"}},
 }
 
@@ -164,4 +164,4 @@ def test_a_change_is_sent_only_after_approval_and_confirmation(name, okta) -> No
             )
 
     asyncio.run(run())
-    assert len(recorder.requests) == 1
+    assert len([r for r in recorder.requests if r.method != "GET"]) == 1

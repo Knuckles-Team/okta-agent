@@ -25,6 +25,10 @@ _DESTRUCTIVE_BLOCKED = Refusal(
     "DESTRUCTIVE_BLOCKED",
     "the caller did not confirm the destructive operation",
 )
+_FIELDS_CLEARED = Refusal(
+    "FIELDS_WOULD_BE_CLEARED",
+    "the call replaces the whole object and leaves out a field it holds",
+)
 _RATE_LIMITED = Refusal(
     "RATE_LIMITED", "the org rate limit is exhausted after the capped backoff"
 )
@@ -298,9 +302,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "okta_update_group",
-                params=("group_id", "name", "description"),
+                params=("group_id", "name", "description", "attributes"),
                 result=("data", "rate_limit"),
                 refusals=(
+                    _FIELDS_CLEARED,
                     _ACCESS_DENIED,
                     _INVALID_ARGUMENT,
                     _NOT_FOUND,
@@ -407,6 +412,7 @@ CONTRACTS = (
                 params=("app_id", "app"),
                 result=("data", "rate_limit"),
                 refusals=(
+                    _FIELDS_CLEARED,
                     _ACCESS_DENIED,
                     _INVALID_ARGUMENT,
                     _NOT_FOUND,
@@ -461,9 +467,10 @@ CONTRACTS = (
             ),
             ToolStep(
                 "okta_assign_group_to_app",
-                params=("app_id", "group_id", "priority"),
+                params=("app_id", "group_id", "priority", "profile"),
                 result=("data", "rate_limit"),
                 refusals=(
+                    _FIELDS_CLEARED,
                     _ACCESS_DENIED,
                     _INVALID_ARGUMENT,
                     _NOT_FOUND,

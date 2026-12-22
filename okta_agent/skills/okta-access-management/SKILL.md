@@ -50,6 +50,7 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | Failure | Cause | Recovery |
 |---------|-------|----------|
 | 401 or 403 from Okta | `OKTA_ORG_URL` or `OKTA_API_TOKEN` missing, expired or lacking admin scope | Set both variables with a token that has group and app admin rights, then call `okta_list_groups` to confirm access. |
+| `FIELDS_WOULD_BE_CLEARED` | `okta_update_group`, `okta_update_app` or a repeated `okta_assign_group_to_app` replaces the whole object and leaves out a field it holds | Read the object with `okta_get_group`, `okta_get_app` or `okta_list_app_groups`, change it and send every field; send an empty value to clear one |
 | Destructive call refused | A tool that changes Okta ran without `confirm=true` or without the approval reference of the host | Confirm the ids with the requester and call the tool again with `confirm=true`. |
 | Rule assigns nobody | The new group rule is still INACTIVE | Call `okta_activate_group_rule` with the `rule_id` and check `okta_list_group_rules`. |
 
@@ -57,7 +58,8 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | Tool | Purpose |
 |------|---------|
 | `okta_list_groups`, `okta_search_groups`, `okta_get_group` | Find and read groups |
-| `okta_create_group`, `okta_update_group` | Create or rename a group (destructive) |
+| `okta_create_group` | Create a group (destructive) |
+| `okta_update_group` | Replace the whole profile of a group (destructive) |
 | `okta_delete_group` | Delete a group (destructive) |
 | `okta_list_group_members` | Read membership |
 | `okta_add_group_member` | Add a member (destructive) |
@@ -66,7 +68,7 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | `okta_create_group_rule`, `okta_activate_group_rule` | Create or turn on a rule (destructive) |
 | `okta_deactivate_group_rule` | Deactivate a rule (destructive) |
 | `okta_list_apps`, `okta_get_app` | Find and read applications |
-| `okta_create_app`, `okta_update_app`, `okta_activate_app` | Create, replace or activate an application (destructive) |
+| `okta_create_app`, `okta_update_app`, `okta_activate_app` | Create an application, active at once; replace a whole one; activate one (destructive) |
 | `okta_deactivate_app` | Deactivate an application (destructive) |
 | `okta_list_app_users` | Read user assignments |
 | `okta_assign_user_to_app` | Assign a user (destructive) |
