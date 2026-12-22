@@ -14,7 +14,7 @@ from typing import Any
 
 from scion_sdk.mcp.destructive import destructive_operation
 
-from okta_agent.api.api_client_base import ApiClientBase, drop_none
+from okta_agent.api.api_client_base import ApiClientBase, api_path, drop_none
 from okta_agent.api.filters import build_filter
 
 #: Okta caps the users page size at 200.
@@ -71,7 +71,7 @@ class Api(ApiClientBase):
 
         GET /api/v1/users/{userId}
         """
-        return self.envelope(self.request("GET", f"/api/v1/users/{user_id}"))
+        return self.envelope(self.request("GET", api_path("/api/v1/users/{}", user_id)))
 
     @destructive_operation
     def create_user(
@@ -117,7 +117,7 @@ class Api(ApiClientBase):
         """
         body = drop_none({"profile": profile, "credentials": credentials})
         return self.envelope(
-            self.request("POST", f"/api/v1/users/{user_id}", json_body=body)
+            self.request("POST", api_path("/api/v1/users/{}", user_id), json_body=body)
         )
 
     # ------------------------------------------------------------------ #
@@ -133,7 +133,7 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "POST",
-                f"/api/v1/users/{user_id}/lifecycle/activate",
+                api_path("/api/v1/users/{}/lifecycle/activate", user_id),
                 params={"sendEmail": _flag(send_email)},
             )
         )
@@ -147,7 +147,7 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "POST",
-                f"/api/v1/users/{user_id}/lifecycle/deactivate",
+                api_path("/api/v1/users/{}/lifecycle/deactivate", user_id),
                 params={"sendEmail": _flag(send_email)},
             )
         )
@@ -159,7 +159,9 @@ class Api(ApiClientBase):
         POST /api/v1/users/{userId}/lifecycle/suspend
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/users/{user_id}/lifecycle/suspend")
+            self.request(
+                "POST", api_path("/api/v1/users/{}/lifecycle/suspend", user_id)
+            )
         )
 
     @destructive_operation
@@ -169,7 +171,9 @@ class Api(ApiClientBase):
         POST /api/v1/users/{userId}/lifecycle/unsuspend
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/users/{user_id}/lifecycle/unsuspend")
+            self.request(
+                "POST", api_path("/api/v1/users/{}/lifecycle/unsuspend", user_id)
+            )
         )
 
     @destructive_operation
@@ -179,7 +183,7 @@ class Api(ApiClientBase):
         POST /api/v1/users/{userId}/lifecycle/unlock
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/users/{user_id}/lifecycle/unlock")
+            self.request("POST", api_path("/api/v1/users/{}/lifecycle/unlock", user_id))
         )
 
     # ------------------------------------------------------------------ #
@@ -201,7 +205,9 @@ class Api(ApiClientBase):
             "expire_password_with_temp_password" if temp_password else "expire_password"
         )
         return self.envelope(
-            self.request("POST", f"/api/v1/users/{user_id}/lifecycle/{suffix}")
+            self.request(
+                "POST", api_path("/api/v1/users/{}/lifecycle/{}", user_id, suffix)
+            )
         )
 
     @destructive_operation
@@ -214,7 +220,9 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "POST",
-                f"/api/v1/users/{user_id}/lifecycle/reset_password",  # API path, not a secret
+                api_path(
+                    "/api/v1/users/{}/lifecycle/reset_password", user_id
+                ),  # API path, not a secret
                 params={"sendEmail": _flag(send_email)},
             )
         )
@@ -228,21 +236,27 @@ class Api(ApiClientBase):
 
         GET /api/v1/users/{userId}/groups
         """
-        return self.paginate(f"/api/v1/users/{user_id}/groups", max_items=max_items)
+        return self.paginate(
+            api_path("/api/v1/users/{}/groups", user_id), max_items=max_items
+        )
 
     def list_user_apps(self, user_id: str) -> dict[str, Any]:
         """List the app links assigned to a user.
 
         GET /api/v1/users/{userId}/appLinks
         """
-        return self.envelope(self.request("GET", f"/api/v1/users/{user_id}/appLinks"))
+        return self.envelope(
+            self.request("GET", api_path("/api/v1/users/{}/appLinks", user_id))
+        )
 
     def list_user_factors(self, user_id: str) -> dict[str, Any]:
         """List the enrolled MFA factors for a user.
 
         GET /api/v1/users/{userId}/factors
         """
-        return self.envelope(self.request("GET", f"/api/v1/users/{user_id}/factors"))
+        return self.envelope(
+            self.request("GET", api_path("/api/v1/users/{}/factors", user_id))
+        )
 
     @destructive_operation
     def clear_user_sessions(
@@ -258,7 +272,7 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "DELETE",
-                f"/api/v1/users/{user_id}/sessions",
+                api_path("/api/v1/users/{}/sessions", user_id),
                 params={"oauthTokens": _flag(oauth_tokens)},
             )
         )

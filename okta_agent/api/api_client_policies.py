@@ -13,7 +13,7 @@ from typing import Any
 
 from scion_sdk.mcp.destructive import destructive_operation
 
-from okta_agent.api.api_client_base import ApiClientBase, drop_none
+from okta_agent.api.api_client_base import ApiClientBase, api_path, drop_none
 
 #: Friendly aliases → Okta policy type identifiers.
 POLICY_TYPES = {
@@ -61,7 +61,9 @@ class Api(ApiClientBase):
         """
         params = {"expand": "rules"} if with_rules else None
         return self.envelope(
-            self.request("GET", f"/api/v1/policies/{policy_id}", params=params)
+            self.request(
+                "GET", api_path("/api/v1/policies/{}", policy_id), params=params
+            )
         )
 
     def list_policy_rules(self, policy_id: str) -> dict[str, Any]:
@@ -69,7 +71,9 @@ class Api(ApiClientBase):
 
         GET /api/v1/policies/{policyId}/rules
         """
-        return self.envelope(self.request("GET", f"/api/v1/policies/{policy_id}/rules"))
+        return self.envelope(
+            self.request("GET", api_path("/api/v1/policies/{}/rules", policy_id))
+        )
 
     @destructive_operation
     def activate_policy(self, policy_id: str) -> dict[str, Any]:
@@ -78,7 +82,9 @@ class Api(ApiClientBase):
         POST /api/v1/policies/{policyId}/lifecycle/activate
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/policies/{policy_id}/lifecycle/activate")
+            self.request(
+                "POST", api_path("/api/v1/policies/{}/lifecycle/activate", policy_id)
+            )
         )
 
     @destructive_operation
@@ -88,7 +94,9 @@ class Api(ApiClientBase):
         POST /api/v1/policies/{policyId}/lifecycle/deactivate
         """
         return self.envelope(
-            self.request("POST", f"/api/v1/policies/{policy_id}/lifecycle/deactivate")
+            self.request(
+                "POST", api_path("/api/v1/policies/{}/lifecycle/deactivate", policy_id)
+            )
         )
 
     @destructive_operation
@@ -100,7 +108,11 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "POST",
-                f"/api/v1/policies/{policy_id}/rules/{rule_id}/lifecycle/activate",
+                api_path(
+                    "/api/v1/policies/{}/rules/{}/lifecycle/activate",
+                    policy_id,
+                    rule_id,
+                ),
             )
         )
 
@@ -113,6 +125,10 @@ class Api(ApiClientBase):
         return self.envelope(
             self.request(
                 "POST",
-                f"/api/v1/policies/{policy_id}/rules/{rule_id}/lifecycle/deactivate",
+                api_path(
+                    "/api/v1/policies/{}/rules/{}/lifecycle/deactivate",
+                    policy_id,
+                    rule_id,
+                ),
             )
         )

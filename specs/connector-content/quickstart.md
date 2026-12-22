@@ -20,4 +20,4 @@ byte-identical to the committed surface.
 
 ## Scenario: every change to Okta asks first
 
-Run `pytest tests/test_reviewed_effects.py -q` (`CONN-OKTA-AGENT-CONNECTOR-CONTENT-R013`). It needs no Okta org. Run `pytest tests/test_replacing_calls.py -q` for `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R014`.
+Run `pytest tests/test_reviewed_effects.py -q` (`CONN-OKTA-AGENT-CONNECTOR-CONTENT-R013`). It needs no Okta org. Run `pytest tests/test_replacing_calls.py -q` for `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R014`. Run `pytest tests/test_request_paths.py -q` for `CONN-OKTA-AGENT-CONNECTOR-CONTENT-R015`.
