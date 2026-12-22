@@ -50,28 +50,33 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | Failure | Cause | Recovery |
 |---------|-------|----------|
 | 401 or 403 from Okta | `OKTA_ORG_URL` or `OKTA_API_TOKEN` missing, expired or lacking admin scope | Set both variables with a token that has group and app admin rights, then call `okta_list_groups` to confirm access. |
-| Destructive call refused | `okta_remove_group_member`, `okta_delete_group` or an unassign tool ran without `confirm=true` | Confirm the ids with the requester and call the tool again with `confirm=true`. |
+| Destructive call refused | A tool that changes Okta ran without `confirm=true` or without the approval reference of the host | Confirm the ids with the requester and call the tool again with `confirm=true`. |
 | Rule assigns nobody | The new group rule is still INACTIVE | Call `okta_activate_group_rule` with the `rule_id` and check `okta_list_group_rules`. |
 
 ## Tools
 | Tool | Purpose |
 |------|---------|
 | `okta_list_groups`, `okta_search_groups`, `okta_get_group` | Find and read groups |
-| `okta_create_group`, `okta_update_group` | Create or rename a group |
+| `okta_create_group`, `okta_update_group` | Create or rename a group (destructive) |
 | `okta_delete_group` | Delete a group (destructive) |
-| `okta_list_group_members`, `okta_add_group_member` | Read or extend membership |
+| `okta_list_group_members` | Read membership |
+| `okta_add_group_member` | Add a member (destructive) |
 | `okta_remove_group_member` | Remove a member (destructive) |
-| `okta_list_group_rules`, `okta_create_group_rule`, `okta_activate_group_rule` | Dynamic membership rules |
+| `okta_list_group_rules` | Read the dynamic membership rules |
+| `okta_create_group_rule`, `okta_activate_group_rule` | Create or turn on a rule (destructive) |
 | `okta_deactivate_group_rule` | Deactivate a rule (destructive) |
-| `okta_list_apps`, `okta_get_app`, `okta_create_app`, `okta_update_app`, `okta_activate_app` | Application integrations |
+| `okta_list_apps`, `okta_get_app` | Find and read applications |
+| `okta_create_app`, `okta_update_app`, `okta_activate_app` | Create, replace or activate an application (destructive) |
 | `okta_deactivate_app` | Deactivate an application (destructive) |
-| `okta_list_app_users`, `okta_assign_user_to_app` | User assignments |
+| `okta_list_app_users` | Read user assignments |
+| `okta_assign_user_to_app` | Assign a user (destructive) |
 | `okta_unassign_user_from_app` | Remove a user assignment (destructive) |
-| `okta_list_app_groups`, `okta_assign_group_to_app` | Group assignments |
+| `okta_list_app_groups` | Read group assignments |
+| `okta_assign_group_to_app` | Assign a group (destructive) |
 | `okta_unassign_group_from_app` | Remove a group assignment (destructive) |
 
-Destructive tools refuse to run unless called with `confirm=true` or
-the operator sets `SCION_ALLOW_DESTRUCTIVE=true`.
+Every tool that changes Okta is destructive. It refuses to run without `confirm=true`
+and the approval reference of the host.
 
 ### Key parameters
 - `group_id` / `app_id` — required for read, membership, and assignment tools.

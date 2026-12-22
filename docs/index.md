@@ -23,9 +23,8 @@ policies, and the system log).
 - **Typed MCP tools** — one tool per Okta operation (`okta_list_users`,
   `okta_create_group`, `okta_get_system_log`, ...), each with typed arguments.
 
-Safety is built in: destructive operations (deactivate / delete / clear sessions /
-password ops) are blocked unless explicitly allowed per call or via
-the SDK's `SCION_ALLOW_DESTRUCTIVE`, and credential material is redacted from logs and error
+Safety is built in: every operation that changes Okta needs a confirmation and
+an approval for the call, and credential material is redacted from logs and error
 envelopes.
 
 `okta-agent` complements `keycloak-agent`: the same verb taxonomy over the

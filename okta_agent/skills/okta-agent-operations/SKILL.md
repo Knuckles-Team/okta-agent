@@ -37,12 +37,12 @@ Use the provider's governed MCP tools through Arbora delegation.
 
 ## Tools
 
-- Policies (read and lifecycle): `okta_list_policies`, `okta_get_policy`, `okta_list_policy_rules`, `okta_activate_policy`, `okta_activate_policy_rule`; destructive `okta_deactivate_policy`, `okta_deactivate_policy_rule`.
+- Policies (read and lifecycle): `okta_list_policies`, `okta_get_policy`, `okta_list_policy_rules`; destructive `okta_activate_policy`, `okta_activate_policy_rule`, `okta_deactivate_policy`, `okta_deactivate_policy_rule`.
 - Org and audit: `okta_get_org`, `okta_list_authorization_servers`, `okta_get_system_log`, `okta_list_authenticators`, `okta_list_org_factors`, `okta_list_network_zones`.
 - Users, groups and applications: see `okta-user-lifecycle` and `okta-access-management`.
 - Graph: `okta_ingest_users`, `okta_ingest_groups`, `okta_ingest_apps`, `okta_ingest_all`.
 
-Destructive tools ask the caller to confirm (or take `confirm=true`); read and reversible work needs neither.
+Every tool that changes Okta is destructive and needs `confirm=true` and the approval reference of the host. The read and ingest tools need neither.
 
 ## Safety contract
 

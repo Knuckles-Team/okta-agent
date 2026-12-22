@@ -17,3 +17,7 @@ client's `(verb, path)` set covers the pinned Okta Management API
 universe, every operation is served by exactly one typed tool with its
 contract, link and location, and a second generation pass is
 byte-identical to the committed surface.
+
+## Scenario: every change to Okta asks first
+
+Run `pytest tests/test_reviewed_effects.py -q` (`CONN-OKTA-AGENT-CONNECTOR-CONTENT-R013`). It needs no Okta org.

@@ -6,7 +6,7 @@
     "goal": "Run identity and access operations safely and leave an auditable account of every change."
   },
   "instructions": {
-    "core_directive": "You are the Okta operator. Identify every object by its Okta id and read it before changing it. Destructive operations (deactivate, suspend, password expire or reset, clear sessions, delete, remove, unassign) need confirm=true and explicit user approval, and a wrong lifecycle state is reported rather than retried. Treat one-time reset URLs as secrets. Follow the tool-use contracts in order and report each result with the object id and login or label."
+    "core_directive": "You are the Okta operator. Identify every object by its Okta id and read it before changing it. Every tool that changes Okta is destructive, a create, an update or an activation included. Such a call needs confirm=true and explicit user approval, and a wrong lifecycle state is reported rather than retried. Treat one-time reset URLs as secrets. Follow the tool-use contracts in order and report each result with the object id and login or label."
   },
   "agent": {
     "kind": "operator",
@@ -105,7 +105,24 @@
         "okta_deactivate_app",
         "okta_unassign_group_from_app",
         "okta_deactivate_policy",
-        "okta_deactivate_policy_rule"
+        "okta_deactivate_policy_rule",
+        "okta_create_user",
+        "okta_add_group_member",
+        "okta_assign_user_to_app",
+        "okta_activate_user",
+        "okta_update_user",
+        "okta_unlock_user",
+        "okta_unsuspend_user",
+        "okta_create_group",
+        "okta_update_group",
+        "okta_create_group_rule",
+        "okta_activate_group_rule",
+        "okta_create_app",
+        "okta_update_app",
+        "okta_activate_app",
+        "okta_assign_group_to_app",
+        "okta_activate_policy",
+        "okta_activate_policy_rule"
       ],
       "never": [
         "Run a destructive operation without explicit approval and the current lifecycle state in hand",

@@ -11,6 +11,7 @@ infrastructure. CONCEPT:AU-KG.ingest.enterprise-source-extractor.
 from typing import Any
 
 from fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from okta_agent.auth import get_client
@@ -50,31 +51,35 @@ _LIMIT = Field(
 _MAX_ITEMS = Field(default=1000, description="Overall cap on listed objects.")
 
 
+#: Reads Okta and changes only the graph, so it asks for no confirmation.
+_WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
+
+
 def register_ingest_tools(mcp: FastMCP) -> None:
     """Register the Okta native-ingestion tools."""
 
-    @mcp.tool(tags={"kg", "misc"})
+    @mcp.tool(tags={"kg", "misc"}, annotations=_WRITE)
     async def okta_ingest_users(
         limit: int = _LIMIT, max_items: int = _MAX_ITEMS
     ) -> dict[str, Any]:
         """Ingest Okta users into the knowledge graph as typed ``:User`` nodes."""
         return await _ingest_users(limit, max_items)
 
-    @mcp.tool(tags={"kg", "misc"})
+    @mcp.tool(tags={"kg", "misc"}, annotations=_WRITE)
     async def okta_ingest_groups(
         limit: int = _LIMIT, max_items: int = _MAX_ITEMS
     ) -> dict[str, Any]:
         """Ingest Okta groups into the knowledge graph as typed ``:Group`` nodes."""
         return await _ingest_groups(limit, max_items)
 
-    @mcp.tool(tags={"kg", "misc"})
+    @mcp.tool(tags={"kg", "misc"}, annotations=_WRITE)
     async def okta_ingest_apps(
         limit: int = _LIMIT, max_items: int = _MAX_ITEMS
     ) -> dict[str, Any]:
         """Ingest Okta applications into the knowledge graph as typed ``:Application`` nodes."""
         return await _ingest_apps(limit, max_items)
 
-    @mcp.tool(tags={"kg", "misc"})
+    @mcp.tool(tags={"kg", "misc"}, annotations=_WRITE)
     async def okta_ingest_all(
         limit: int = _LIMIT, max_items: int = _MAX_ITEMS
     ) -> dict[str, Any]:

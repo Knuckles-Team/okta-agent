@@ -40,8 +40,8 @@ verb taxonomy so agents can switch IdPs with familiar verbs.
   `X-Rate-Limit-*` snapshot; HTTP 429 triggers capped automatic backoff.
 - Cursor pagination via `Link: rel="next"` headers (Okta's `after` cursor),
   with hard item caps and resumable `next_cursor`s.
-- Safety: destructive operations (disable / remove / clear sessions /
-  password ops) are blocked unless explicitly allowed; credential material is
+- Safety: every operation that changes Okta is blocked without a confirmation
+  and an approval; credential material is
   redacted from logs and error envelopes.
 
 ---
@@ -54,14 +54,14 @@ verb taxonomy so agents can switch IdPs with familiar verbs.
 
 ### MCP Tools
 
-One typed tool per Okta operation, named `okta_<operation>` (`okta_list_users`, `okta_create_group`, `okta_get_system_log`, ...), plus four graph-ingest tools. No tool takes an `action`. Destructive operations (deactivate, suspend, delete, remove, expire or reset password, clear sessions) ask the caller to confirm (`confirm=true`, or the operator sets `SCION_ALLOW_DESTRUCTIVE=true`) and refuse to run otherwise.
+One typed tool per Okta operation, named `okta_<operation>` (`okta_list_users`, `okta_create_group`, `okta_get_system_log`, ...), plus four graph-ingest tools. No tool takes an `action`. Every tool that changes Okta is destructive: a create, an update, an activation or an assignment as well as a delete. Such a call runs only with `confirm=true` and the approval reference of the host. The ingest tools read Okta and change only the graph, so they need neither.
 
 | Area | Tools |
 |------|-------|
-| Users | `okta_list_users`, `okta_search_users`, `okta_get_user`, `okta_create_user`, `okta_update_user`, `okta_activate_user`, `okta_deactivate_user`*, `okta_suspend_user`*, `okta_unsuspend_user`, `okta_unlock_user`, `okta_expire_password`*, `okta_reset_password`*, `okta_clear_user_sessions`*, `okta_list_user_groups`, `okta_list_user_apps`, `okta_list_user_factors` |
-| Groups | `okta_list_groups`, `okta_search_groups`, `okta_get_group`, `okta_create_group`, `okta_update_group`, `okta_delete_group`*, `okta_list_group_members`, `okta_add_group_member`, `okta_remove_group_member`*, `okta_list_group_rules`, `okta_create_group_rule`, `okta_activate_group_rule`, `okta_deactivate_group_rule`* |
-| Applications | `okta_list_apps`, `okta_get_app`, `okta_create_app`, `okta_update_app`, `okta_activate_app`, `okta_deactivate_app`*, `okta_list_app_users`, `okta_assign_user_to_app`, `okta_unassign_user_from_app`*, `okta_list_app_groups`, `okta_assign_group_to_app`, `okta_unassign_group_from_app`* |
-| Policies | `okta_list_policies`, `okta_get_policy`, `okta_list_policy_rules`, `okta_activate_policy`, `okta_deactivate_policy`*, `okta_activate_policy_rule`, `okta_deactivate_policy_rule`* |
+| Users | `okta_list_users`, `okta_search_users`, `okta_get_user`, `okta_create_user`*, `okta_update_user`*, `okta_activate_user`*, `okta_deactivate_user`*, `okta_suspend_user`*, `okta_unsuspend_user`*, `okta_unlock_user`*, `okta_expire_password`*, `okta_reset_password`*, `okta_clear_user_sessions`*, `okta_list_user_groups`, `okta_list_user_apps`, `okta_list_user_factors` |
+| Groups | `okta_list_groups`, `okta_search_groups`, `okta_get_group`, `okta_create_group`*, `okta_update_group`*, `okta_delete_group`*, `okta_list_group_members`, `okta_add_group_member`*, `okta_remove_group_member`*, `okta_list_group_rules`, `okta_create_group_rule`*, `okta_activate_group_rule`*, `okta_deactivate_group_rule`* |
+| Applications | `okta_list_apps`, `okta_get_app`, `okta_create_app`*, `okta_update_app`*, `okta_activate_app`*, `okta_deactivate_app`*, `okta_list_app_users`, `okta_assign_user_to_app`*, `okta_unassign_user_from_app`*, `okta_list_app_groups`, `okta_assign_group_to_app`*, `okta_unassign_group_from_app`* |
+| Policies | `okta_list_policies`, `okta_get_policy`, `okta_list_policy_rules`, `okta_activate_policy`*, `okta_deactivate_policy`*, `okta_activate_policy_rule`*, `okta_deactivate_policy_rule`* |
 | Org and audit | `okta_get_org`, `okta_list_authorization_servers`, `okta_get_system_log`, `okta_list_authenticators`, `okta_list_org_factors`, `okta_list_network_zones` |
 | Graph | `okta_ingest_users`, `okta_ingest_groups`, `okta_ingest_apps`, `okta_ingest_all` |
 
@@ -72,7 +72,7 @@ One typed tool per Okta operation, named `okta_<operation>` (`okta_list_users`, 
 
 Search users (`okta_search_users`): `conditions` = `[{"field": "status", "op": "eq", "value": "ACTIVE"}, {"field": "profile.department", "op": "eq", "value": "Engineering"}]`.
 
-Create an OIDC app (`okta_create_app`): `template` = `oidc`, `label` = `My App`, `settings` = `{"redirect_uris": ["https://app.example.com/cb"]}`.
+Create an OIDC app (`okta_create_app`): `template` = `oidc`, `label` = `My App`, `settings` = `{"redirect_uris": ["https://app.example.com/cb"]}`, `confirm` = true.
 
 Deactivate a user (`okta_deactivate_user`): `user_id` = `00u1`, `confirm` = true.
 

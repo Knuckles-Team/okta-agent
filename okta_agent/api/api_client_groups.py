@@ -67,6 +67,7 @@ class Api(ApiClientBase):
         """
         return self.envelope(self.request("GET", f"/api/v1/groups/{group_id}"))
 
+    @destructive_operation
     def create_group(self, name: str, description: str | None = None) -> dict[str, Any]:
         """Create an OKTA_GROUP.
 
@@ -77,6 +78,7 @@ class Api(ApiClientBase):
             self.request("POST", "/api/v1/groups", json_body={"profile": profile})
         )
 
+    @destructive_operation
     def update_group(
         self, group_id: str, name: str, description: str | None = None
     ) -> dict[str, Any]:
@@ -112,6 +114,7 @@ class Api(ApiClientBase):
         """
         return self.paginate(f"/api/v1/groups/{group_id}/users", max_items=max_items)
 
+    @destructive_operation
     def add_group_member(self, group_id: str, user_id: str) -> dict[str, Any]:
         """Add a user to a group.
 
@@ -145,6 +148,7 @@ class Api(ApiClientBase):
         params = drop_none({"search": search})
         return self.paginate("/api/v1/groups/rules", params=params, max_items=max_items)
 
+    @destructive_operation
     def create_group_rule(
         self, name: str, expression: str, assign_group_ids: list[str]
     ) -> dict[str, Any]:
@@ -169,6 +173,7 @@ class Api(ApiClientBase):
             self.request("POST", "/api/v1/groups/rules", json_body=body)
         )
 
+    @destructive_operation
     def activate_group_rule(self, rule_id: str) -> dict[str, Any]:
         """Activate a group rule.
 

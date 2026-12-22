@@ -38,13 +38,13 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | `okta_list_users` | List users (`q` prefix, `filter_expr`, `search`) |
 | `okta_search_users` | Structured SCIM search with `conditions` and `joiner` |
 | `okta_get_user` | Read one user by id, login or login shortname |
-| `okta_create_user` | Create a user (optionally activate and add to groups) |
-| `okta_update_user` | Partially update a profile or credentials |
-| `okta_activate_user` | Activate a STAGED or DEPROVISIONED user |
+| `okta_create_user` | Create a user, active by default, optionally in groups (destructive) |
+| `okta_update_user` | Partially update a profile or credentials (destructive) |
+| `okta_activate_user` | Activate a STAGED or DEPROVISIONED user (destructive) |
 | `okta_deactivate_user` | Deprovision a user (destructive) |
 | `okta_suspend_user` | Suspend an ACTIVE user (destructive) |
-| `okta_unsuspend_user` | Return a SUSPENDED user to ACTIVE |
-| `okta_unlock_user` | Unlock a LOCKED_OUT user |
+| `okta_unsuspend_user` | Return a SUSPENDED user to ACTIVE (destructive) |
+| `okta_unlock_user` | Unlock a LOCKED_OUT user (destructive) |
 | `okta_expire_password` | Expire a password, optionally with a temp password (destructive) |
 | `okta_reset_password` | Start the password-reset flow (destructive) |
 | `okta_clear_user_sessions` | Revoke all sessions, optionally OAuth tokens (destructive) |
@@ -52,9 +52,8 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | `okta_list_user_apps` | Applications assigned to a user |
 | `okta_list_user_factors` | MFA factors enrolled by a user |
 
-Destructive tools (`okta_deactivate_user`, `okta_suspend_user`, `okta_expire_password`,
-`okta_reset_password`, `okta_clear_user_sessions`) refuse to run unless called with
-`confirm=true` or the operator sets `SCION_ALLOW_DESTRUCTIVE=true`.
+Every tool that changes Okta is destructive. It refuses to run without `confirm=true`
+and the approval reference of the host.
 
 ### Key parameters
 - `user_id` — required for get, lifecycle, credential and related reads (accepts id, login, or login shortname).

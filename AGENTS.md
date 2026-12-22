@@ -27,7 +27,7 @@ This file acts as a machine-readable README for AI coding agents collaborating o
   - `okta_agent/api_client.py`: API facade composing the domain modules.
   - `okta_agent/auth.py`: Credentials loading (SSWS / private-key-JWT) and client builder.
   - `okta_agent/api/api_client_base.py`: rate limits, 429 backoff, pagination, error mapping, redaction.
-  - Destructive operations carry `@destructive_operation` from the SDK; the SDK asks the caller to confirm (per-call `confirm`, or `SCION_ALLOW_DESTRUCTIVE` for unattended use).
+  - Every operation that changes Okta carries `@destructive_operation` from the SDK; the SDK then needs `confirm` and the approval reference of the host. `EFFECTS` in `connector_contracts.py` states the other tools that change something. `tests/test_reviewed_effects.py` holds the reviewed list.
 
 ### Architecture Diagram
 

@@ -133,6 +133,7 @@ class Api(ApiClientBase):
         """
         return self.envelope(self.request("GET", f"/api/v1/apps/{app_id}"))
 
+    @destructive_operation
     def create_app(
         self,
         template: str,
@@ -155,6 +156,7 @@ class Api(ApiClientBase):
             )
         )
 
+    @destructive_operation
     def update_app(self, app_id: str, app: dict[str, Any]) -> dict[str, Any]:
         """Replace an application (PUT semantics — pass the full app object).
 
@@ -165,6 +167,7 @@ class Api(ApiClientBase):
             self.request("PUT", f"/api/v1/apps/{app_id}", json_body=app)
         )
 
+    @destructive_operation
     def activate_app(self, app_id: str) -> dict[str, Any]:
         """Activate an application.
 
@@ -195,6 +198,7 @@ class Api(ApiClientBase):
         """
         return self.paginate(f"/api/v1/apps/{app_id}/users", max_items=max_items)
 
+    @destructive_operation
     def assign_user_to_app(
         self, app_id: str, user_id: str, profile: dict[str, Any] | None = None
     ) -> dict[str, Any]:
@@ -230,6 +234,7 @@ class Api(ApiClientBase):
         """
         return self.paginate(f"/api/v1/apps/{app_id}/groups", max_items=max_items)
 
+    @destructive_operation
     def assign_group_to_app(
         self, app_id: str, group_id: str, priority: int | None = None
     ) -> dict[str, Any]:

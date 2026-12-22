@@ -24,13 +24,14 @@ flowchart LR
   cursor pagination, Okta error-envelope mapping, secret redaction.
 - **Domain clients** (`api_client_users/groups/apps/policies/system.py`): one
   method per endpoint, the API reference cited in each docstring.
-- **MCP tools**: the SDK derives one typed tool per client method; `okta_agent/mcp_server.py` adds the graph-ingest tools. The destructive-operation gate lives in the base client.
+- **MCP tools**: the SDK derives one typed tool per client method; `okta_agent/mcp_server.py` adds the graph-ingest tools. The SDK asks for the confirmation and the approval.
 
 ## Safety model
 
-Destructive operations — deactivations, deletes, session clears, password
-operations, assignment removals — return a structured refusal unless the call
-carries `confirm=true` or the operator sets `SCION_ALLOW_DESTRUCTIVE=true`.
+Every operation that changes Okta is destructive: a create, an update, an
+activation or an assignment as well as a delete. It is refused unless the call
+carries `confirm=true` and the approval reference of the host. The ingest tools
+read Okta and change only the graph, so they need neither.
 System-log queries are hard-capped at 1000 events per call with a resumable
 cursor. Credential material (SSWS tokens, bearer tokens, private keys) never
 appears in logs or error envelopes.
