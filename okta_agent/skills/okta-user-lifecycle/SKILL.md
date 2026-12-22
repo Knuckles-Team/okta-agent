@@ -64,7 +64,7 @@ Connect via the `mcp-client` skill against the **`okta-agent`** MCP server.
 | `okta_list_users` | List users (`q` prefix, `filter_expr`, `search`) |
 | `okta_search_users` | Structured SCIM search with `conditions` and `joiner` |
 | `okta_get_user` | Read one user by id, login or login shortname |
-| `okta_create_user` | Create a user, active by default, optionally in groups (destructive) |
+| `okta_create_user` | Create a user and activate the account at once; Okta emails an activation link (destructive) |
 | `okta_update_user` | Partially update a profile or credentials (destructive) |
 | `okta_activate_user` | Activate a STAGED or DEPROVISIONED user (destructive) |
 | `okta_deactivate_user` | Deprovision a user (destructive) |

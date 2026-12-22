@@ -26,6 +26,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 import httpx
+from scion_sdk.exceptions import RefusalError
 from scion_sdk.tls.profile import ResolvedTLSProfile
 from scion_sdk.tls.resolve import resolve_tls_profile
 
@@ -299,3 +300,36 @@ def _after_cursor(url: str | None) -> str | None:
 def drop_none(params: dict[str, Any]) -> dict[str, Any]:
     """Remove ``None`` values from a query-parameter dict."""
     return {k: v for k, v in params.items() if v is not None}
+
+
+#: What Okta sets itself; a request that leaves these out clears nothing.
+_SET_BY_OKTA = frozenset(
+    {"id", "orn", "created", "lastUpdated", "status", "_links", "_embedded"}
+)
+
+
+def _dropped(current: dict[str, Any], given: dict[str, Any], prefix: str) -> list[str]:
+    names: list[str] = []
+    for key, value in current.items():
+        if value is None or (not prefix and key in _SET_BY_OKTA):
+            continue
+        if key not in given:
+            names.append(prefix + key)
+        elif isinstance(value, dict) and isinstance(given[key], dict):
+            names += _dropped(value, given[key], f"{prefix}{key}.")
+    return names
+
+
+def refuse_dropped_fields(current: dict[str, Any], given: dict[str, Any]) -> None:
+    """Refuse a replacing request that leaves out a field ``current`` holds.
+
+    Okta replaces the whole object, so a field that is left out is lost. A field
+    given as ``null`` or as an empty value is the caller's own choice.
+    """
+    names = _dropped(current, given, "")
+    if names:
+        raise RefusalError(
+            "FIELDS_WOULD_BE_CLEARED",
+            "the call replaces the whole object and leaves out "
+            f"{', '.join(sorted(names))}; read the object and send every field",
+        )

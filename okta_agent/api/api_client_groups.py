@@ -12,9 +12,14 @@ https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group
 
 from typing import Any
 
+from scion_sdk.exceptions import RefusalError
 from scion_sdk.mcp.destructive import destructive_operation
 
-from okta_agent.api.api_client_base import ApiClientBase, drop_none
+from okta_agent.api.api_client_base import (
+    ApiClientBase,
+    drop_none,
+    refuse_dropped_fields,
+)
 from okta_agent.api.filters import build_filter
 
 #: Okta groups list page size cap (Okta allows up to 10000; 200 keeps pages light).
@@ -80,13 +85,28 @@ class Api(ApiClientBase):
 
     @destructive_operation
     def update_group(
-        self, group_id: str, name: str, description: str | None = None
+        self,
+        group_id: str,
+        name: str,
+        description: str | None = None,
+        attributes: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Replace a group's profile (PUT semantics — name is required).
+        """Replace a group's whole profile: name, description and custom attributes.
 
-        PUT /api/v1/groups/{groupId}
+        PUT /api/v1/groups/{groupId} — ``description`` must be given and may be
+        empty. ``attributes`` holds the custom profile attributes. The current
+        group is read first; a call that leaves out a field its profile holds is
+        refused with ``FIELDS_WOULD_BE_CLEARED``.
         """
-        profile = drop_none({"name": name, "description": description})
+        if description is None:
+            raise RefusalError(
+                "FIELDS_WOULD_BE_CLEARED",
+                "the call replaces the whole profile, so give the description; "
+                "an empty text clears it",
+            )
+        profile = {**(attributes or {}), "name": name, "description": description}
+        current = self.request("GET", f"/api/v1/groups/{group_id}")
+        refuse_dropped_fields(current.get("profile") or {}, profile)
         return self.envelope(
             self.request(
                 "PUT", f"/api/v1/groups/{group_id}", json_body={"profile": profile}

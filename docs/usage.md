@@ -40,3 +40,5 @@ Create an OIDC app from the template (`okta_create_app`): `template` = `oidc`, `
 Query the system log, capped and resumable (`okta_get_system_log`): `since` = `2026-06-01T00:00:00Z`, `filter_expr` = `eventType eq "user.session.start"`, `limit` = 200.
 
 Every tool that changes Okta needs `confirm` = true and the approval reference of the host. Clear the sessions of a user (`okta_clear_user_sessions`): `user_id` = `00u1`, `oauth_tokens` = true, `confirm` = true.
+
+`okta_update_group`, `okta_update_app` and a repeated `okta_assign_group_to_app` replace the whole object. A call that leaves out a field the object holds is refused with `FIELDS_WOULD_BE_CLEARED` and names it. `okta_create_user` and `okta_create_app` activate at once unless `activate` = false; Okta emails a new user an activation link.
